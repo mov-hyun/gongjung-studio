@@ -1,24 +1,24 @@
 [![공정이 · 우리 사이의 작은 재판소. 내 몫은 공정하게, 우리 사이는 다정하게.](docs/cover.png)](https://gongjung-studio.vercel.app/)
 
 <p align="center">
-  <a href="https://gongjung-studio.vercel.app/"><strong>공정이 열기</strong></a>　·　
-  <a href="https://gongjung-studio.vercel.app/#live/practice">예시로 체험하기</a>　·　
-  <a href="https://gongjung-studio.vercel.app/#new">사건 접수하기</a>
+  <a href="https://gongjung-studio.vercel.app/"><strong>공정이 열기</strong></a> ·
+  <a href="https://gongjung-studio.vercel.app/#live/practice">예시 체험</a> ·
+  <a href="https://gongjung-studio.vercel.app/#new">사건 접수</a>
 </p>
 
 **공정이**는 각자의 이야기를 듣고, 서로 납득할 수 있는 해결책을 제안하는 AI 중재 서비스예요. 정산 금액부터 다음에 지킬 약속까지, **모두가 동의해야 확정돼요.**
 
-아래 화면은 공정이에서 직접 캡처했어요. 중재 결과는 ‘AI 없이 연습’ 모드의 예시예요. 화면을 누르면 크게 볼 수 있어요.
+화면을 누르면 크게 볼 수 있어요. 중재 결과는 공정이의 ‘AI 없이 연습’ 모드에서 캡처했어요.
 
-## “같이 나누자”에 맥주값도 포함일까?
+## “같이 나누자”에 술값도 포함일까?
 
 안주는 둘이 먹었고 맥주는 민수만 마셨어요. 그런데 정산표에는 맥주값 6,000원이 전부 지우 몫으로 들어갔어요.
 
 <table>
   <tr>
-    <th width="33%">각자의 이야기</th>
-    <th width="33%">금액 조정과 동의</th>
-    <th width="33%">두 사람의 합의</th>
+    <th width="33%">각자 변론</th>
+    <th width="33%">금액 조정</th>
+    <th width="33%">합의 완료</th>
   </tr>
   <tr>
     <td valign="top"><a href="docs/screens/hearing.png"><img src="docs/screens/hearing.png" width="100%" alt="지우와 민수의 대화와 40,000원 영수증을 보고 공정이가 처음에 정한 기준을 물어요."></a></td>
@@ -31,7 +31,7 @@
 
 [회식 정산 체험하기 →](https://gongjung-studio.vercel.app/#live/practice)
 
-## 다음 모임에선 마신 사람이 바뀌었어요
+## 다음엔 마신 사람이 바뀌었어요
 
 > 우리 약속 · 술값은 마신 사람끼리 나눠요.
 
@@ -39,9 +39,9 @@
 
 <table>
   <tr>
-    <th width="33%">똑같이 나누면</th>
-    <th width="33%">이번에 마신 사람 선택</th>
-    <th width="33%">지난 약속을 적용하면</th>
+    <th width="33%">균등 분담</th>
+    <th width="33%">대상 선택</th>
+    <th width="33%">약속 적용</th>
   </tr>
   <tr>
     <td valign="top"><a href="docs/screens/equal.png"><img src="docs/screens/equal.png" width="100%" alt="총액 98,000원을 네 명이 균등하게 나누면 한 사람당 24,500원이에요."></a></td>
@@ -58,8 +58,8 @@
 
 <table>
   <tr>
-    <th width="53%">품목별로 나눌 사람 선택</th>
-    <th width="47%">영수증 입력과 정산 결과</th>
+    <th width="53%">품목별 분담</th>
+    <th width="47%">영수증과 정산표</th>
   </tr>
   <tr>
     <td valign="top"><a href="docs/screens/expenses.png"><img src="docs/screens/expenses.png" width="100%" alt="숙소와 저녁은 네 명이, 생맥주와 택시는 서로 다른 세 명이 나눠요."></a></td>
@@ -69,14 +69,14 @@
 
 [영수증 정산](https://gongjung-studio.vercel.app/#new/money)에서 **친구들과의 여행 정산 예시 불러오기**를 누르면 같은 내역으로 분담 비율을 바꿔 볼 수 있어요.
 
-## 숙소를 예약한 친구도 설거지를 해야 할까?
+## 숙소를 예약한 친구도 설거지할까?
 
 윤호는 숙소와 기차표를 예약했고, 소라는 장을 보고 요리했어요. 공정이는 두 사람이 이미 맡은 일을 듣고, 오늘 할 일과 다음에 정할 약속을 나눠 제안해요.
 
 <table>
   <tr>
-    <th width="50%">서로의 사정 듣기</th>
-    <th width="50%">역할과 다음 약속 정하기</th>
+    <th width="50%">두 사람의 사정</th>
+    <th width="50%">뒷정리 분담</th>
   </tr>
   <tr>
     <td valign="top"><a href="docs/screens/chores.png"><img src="docs/screens/chores.png" width="100%" alt="예약을 맡은 윤호와 요리한 소라가 저녁 뒷정리를 두고 각자의 사정을 이야기해요."></a></td>
@@ -99,7 +99,7 @@
 
 [새 채팅](https://gongjung-studio.vercel.app/#live/chat)에서 한 기기를 돌려 쓰거나, [사건 접수](https://gongjung-studio.vercel.app/#new)에서 친구마다 전용 초대 링크를 보내세요. 변론이나 정산 내역을 바꾸면 모두 다시 동의해야 해요.
 
-[영수증 정산](https://gongjung-studio.vercel.app/#new/money)　·　[약속 판결](https://gongjung-studio.vercel.app/#new/time)　·　[역할 분담](https://gongjung-studio.vercel.app/#new/role)　·　[연애 판결](https://gongjung-studio.vercel.app/#new/love)
+[영수증 정산](https://gongjung-studio.vercel.app/#new/money) · [약속 판결](https://gongjung-studio.vercel.app/#new/time) · [역할 분담](https://gongjung-studio.vercel.app/#new/role) · [연애 판결](https://gongjung-studio.vercel.app/#new/love)
 
 <details>
 <summary><strong>기록과 공유 범위</strong></summary>
