@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {ArrowRight,ChevronDown,Copy,Pause,PenLine,QrCode,RotateCcw,Square,Volume2} from 'lucide-react'
 import {api,copy,go,toast,won} from './core'
-import {Art,Checkmark,Logo,Modal,Next} from './ui'
+import {Art,Checkmark,Logo,Modal,Next,ShareCode} from './ui'
 import {AgainRound,numberEdits,Travel} from './LiveBill'
 import {MockPay} from './MockPay'
 import {type Brief,type Story,blank,Intake,sample,StageSwitch,validBrief} from './LiveIntake'
@@ -13,7 +13,6 @@ type Verdict={state:'offer'|'ask'|'stop',headline:string,reason:string,common:st
 type Proposal=Verdict&{source:'ai'|'practice',edited?:boolean,rule?:boolean}
 const same=(a:number[],b:number[])=>a.length===b.length&&b.every(i=>a.includes(i))
 const top=()=>window.scrollTo(0,0)
-const shareUrl='https://gongjung-studio.vercel.app/#live'
 
 function Listen({value}:{value:string}){
   const [speaking,say]=useState(false)
@@ -265,9 +264,7 @@ export function Live({initial}:{initial:string}){
     </div></header>
     <main className="wrap liveMain"><Session key={round} initial={initial} reset={reset} qr={()=>show(true)}/></main>
     {open&&<Modal title="휴대폰으로 체험하기" close={()=>show(false)}><div className="mobileCode">
-      <p>카메라로 코드를 찍으면 각자 새 중재를 열 수 있어요.</p>
-      <img width="270" height="270" src="/art/live-qr.png" alt="현장 중재 바로가기 QR 코드"/>
-      <button className="btn light wide" onClick={()=>copy(shareUrl,'체험 링크를 복사했어요.')}><Copy size={18}/>체험 링크 복사</button>
+      <ShareCode live/>
       <p className="note">이 화면의 사연과 동의 정보는 공유되지 않아요.</p>
     </div></Modal>}
   </div>

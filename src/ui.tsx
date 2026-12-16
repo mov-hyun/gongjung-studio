@@ -1,6 +1,21 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react'
-import {ArrowLeft,Check,ChevronRight,LoaderCircle,Mic,Square,X} from 'lucide-react'
-import {go,toast} from './core'
+import {ArrowLeft,Check,ChevronRight,Copy,LoaderCircle,Mic,Square,X} from 'lucide-react'
+import {QRCodeSVG} from 'qrcode.react'
+import {copy,go,toast} from './core'
+
+export function ShareCode({live=false}:{live?:boolean}){
+  const url=new URL(live?'/#live':'/',window.location.origin)
+  if(['localhost','127.0.0.1','[::1]','0.0.0.0'].includes(url.hostname)){
+    return <p>지금 주소는 이 기기에서만 열려요. QR 코드를 만들려면 휴대폰에서도 접속할 수 있는 주소로 공정이를 열어 주세요.</p>
+  }
+  return <>
+    <p>{live?'카메라로 코드를 찍으면 각자 새 중재를 열 수 있어요.':'휴대폰 카메라로 QR 코드를 찍어 공정이 홈을 열어 보세요.'}</p>
+    <QRCodeSVG className="shareCode" value={url.href} size={246} marginSize={4} level="Q"
+      title={live?'현장 중재 바로가기 QR 코드':'공정이 홈으로 연결되는 QR 코드'}/>
+    {live?<button className="btn light wide" onClick={()=>copy(url.href,'체험 링크를 복사했어요.')}><Copy size={18}/>체험 링크 복사</button>
+      :<a href={url.href}>{url.host}</a>}
+  </>
+}
 
 export function Logo(){
   return <a className="logo" href="#home" aria-label="공정이 홈">

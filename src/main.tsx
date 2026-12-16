@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {ArrowRight,ArrowUpRight,Bell,Check,ChevronRight,Plus,ClipboardList,Gavel,House,MessagesSquare,QrCode,Scale,UserRound, X} from 'lucide-react'
 import {api,catalog,date,forget,go,read,remember,roomLink,toast,types,useStored,visitor,warn,write,type Entry,type Group,type Kind,type Room,type Score} from './core'
 import {polls} from './polls.mjs'
-import {Art,Heading,HeroArt,Logo,Modal,Next,Row,Toast} from './ui'
+import {Art,Heading,HeroArt,Logo,Modal,Next,Row,ShareCode,Toast} from './ui'
 import {CasePage,Invite} from './Case'
 import {Pick,Start} from './Start'
 import {Live} from './Live'
@@ -26,9 +26,7 @@ function MobileLink(){
     <button className="openMobile" aria-label="휴대폰에서 열기" title="휴대폰에서 열기" onClick={()=>setOpen(true)}><QrCode size={18}/><span>휴대폰에서 열기</span></button>
     {open&&<Modal title="휴대폰에서 열기" close={()=>setOpen(false)}>
       <div className="mobileCode">
-        <p>휴대폰 카메라로 QR 코드를 찍어<br/>공정이 홈을 열어 보세요.</p>
-        <img src="/art/mobile-qr.png" width="230" height="230" alt="공정이 홈으로 연결되는 QR 코드"/>
-        <a href="https://gongjung-studio.vercel.app/">gongjung-studio.vercel.app</a>
+        <ShareCode/>
         <p className="note">친구의 사건에 참여하려면 나에게 온 초대 링크를 열어 주세요.</p>
       </div>
     </Modal>}

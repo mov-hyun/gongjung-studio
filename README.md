@@ -1,14 +1,13 @@
-[![공정이 · 우리 사이의 작은 재판소. 내 몫은 공정하게, 우리 사이는 다정하게.](docs/cover.png)](https://gongjung-studio.vercel.app/)
+![공정이 · 우리 사이의 작은 재판소. 내 몫은 공정하게, 우리 사이는 다정하게.](docs/cover.png)
 
 <p align="center">
-  <a href="https://gongjung-studio.vercel.app/"><strong>공정이 열기</strong></a> ·
-  <a href="https://gongjung-studio.vercel.app/#live/practice">예시 체험</a> ·
-  <a href="https://gongjung-studio.vercel.app/#new">사건 접수</a>
+  <a href="docs/screens/"><strong>화면 12장 모아보기</strong></a> ·
+  <a href="#로컬에서-실행하기">로컬에서 실행하기</a>
 </p>
 
 **공정이**는 각자의 이야기를 듣고, 서로 납득할 수 있는 해결책을 제안하는 AI 중재 서비스예요. 정산 금액부터 다음에 지킬 약속까지, **모두가 동의해야 확정돼요.**
 
-화면을 누르면 크게 볼 수 있어요. 중재 결과는 공정이의 ‘AI 없이 연습’ 모드에서 캡처했어요.
+공개 서비스는 운영을 종료했어요. 아래에서 실제 서비스 화면을 눌러 크게 보거나, 로컬에서 ‘AI 없이 연습’ 모드로 같은 중재 과정을 따라갈 수 있어요.
 
 ## “같이 나누자”에 술값도 포함일까?
 
@@ -29,8 +28,6 @@
 
 안주값 34,000원은 반씩, 맥주값은 민수가 부담해요. 지우가 보낼 돈은 **17,000원**이에요. 제안이 마음에 들지 않으면 **이의 있어요**를 눌러 다시 조정할 수 있어요.
 
-[회식 정산 체험하기 →](https://gongjung-studio.vercel.app/#live/practice)
-
 ## 다음엔 마신 사람이 바뀌었어요
 
 > 우리 약속 · 술값은 마신 사람끼리 나눠요.
@@ -50,7 +47,7 @@
   </tr>
 </table>
 
-[회식 정산](https://gongjung-studio.vercel.app/#live/practice)에서 두 사람 모두 동의한 뒤 **다음 모임에 이 약속 적용해 보기**를 눌러 보세요.
+두 사람이 동의한 뒤 **다음 모임에 이 약속 적용해 보기**를 누르면 같은 기준을 새 영수증에 적용할 수 있어요.
 
 ## 여행에서 네 명이 번갈아 결제했다면?
 
@@ -67,7 +64,7 @@
   </tr>
 </table>
 
-[영수증 정산](https://gongjung-studio.vercel.app/#new/money)에서 **친구들과의 여행 정산 예시 불러오기**를 누르면 같은 내역으로 분담 비율을 바꿔 볼 수 있어요.
+**영수증 정산 → 친구들과의 여행 정산 예시 불러오기**를 누르면 같은 내역으로 분담 비율을 바꿔 볼 수 있어요.
 
 ## 숙소를 예약한 친구도 설거지할까?
 
@@ -84,44 +81,43 @@
   </tr>
 </table>
 
-[재판 체험](https://gongjung-studio.vercel.app/#live)에서 오른쪽 위 **재판 메뉴 → 여행 뒷정리**를 선택해 보세요. 메뉴를 다시 열어 **AI 없이 연습**을 누르면 예시 대사로 체험할 수 있어요.
+**재판 체험하기**에서 오른쪽 위 **재판 메뉴 → 여행 뒷정리**를 선택해 보세요. 메뉴를 다시 열어 **AI 없이 연습**을 누르면 예시 대사로 체험할 수 있어요.
 
 <details>
 <summary><strong>한 기기에서 따로 이야기하기 · 1분 변론</strong></summary>
 
-[따로 변론하기](https://gongjung-studio.vercel.app/#live/now)에서는 앞사람의 글을 가린 뒤 기기를 넘겨요. 상대의 말을 먼저 읽지 않고 자기 입장을 글이나 음성으로 남길 수 있어요. 중재안에는 각자의 이야기가 요약될 수 있어요.
+**따로 변론하기**에서는 앞사람의 글을 가린 뒤 기기를 넘겨요. 상대의 말을 먼저 읽지 않고 자기 입장을 글이나 음성으로 남길 수 있어요. 중재안에는 각자의 이야기가 요약될 수 있어요.
 
 <a href="docs/screens/voice.png"><img src="docs/screens/voice.png" width="100%" alt="공통으로 확인한 내용과 각자의 1분 변론을 따로 입력하는 화면이에요."></a>
 
 </details>
 
-## 내 이야기로 시작하기
-
-[새 채팅](https://gongjung-studio.vercel.app/#live/chat)에서 한 기기를 돌려 쓰거나, [사건 접수](https://gongjung-studio.vercel.app/#new)에서 친구마다 전용 초대 링크를 보내세요. 변론이나 정산 내역을 바꾸면 모두 다시 동의해야 해요.
-
-[영수증 정산](https://gongjung-studio.vercel.app/#new/money) · [약속 판결](https://gongjung-studio.vercel.app/#new/time) · [역할 분담](https://gongjung-studio.vercel.app/#new/role) · [연애 판결](https://gongjung-studio.vercel.app/#new/love)
-
 <details>
 <summary><strong>기록과 공유 범위</strong></summary>
 
+- **새 채팅**은 한 기기를 돌려 쓰고, **사건 접수**는 친구마다 전용 초대 링크를 보낼 수 있어요. 변론이나 정산 내역을 바꾸면 모두 다시 동의해야 해요.
 - 새 채팅은 새로고침하면 사라져요. 초대 링크로 참여한 사건은 처음 참여한 브라우저의 **내 판결**에서 개설 후 7일 동안 열 수 있어요.
 - 초대 링크는 한 번만 등록할 수 있어요. 각자에게 해당하는 링크만 전달해 주세요.
-- AI에 보내는 대화와 영수증에는 참여자들이 공유하기로 한 내용만 담아 주세요. [연습 모드](https://gongjung-studio.vercel.app/#live/practice)에서는 예시 대사로 AI 호출 없이 체험할 수 있어요.
+- AI에 보내는 대화와 영수증에는 참여자들이 공유하기로 한 내용만 담아 주세요.
 - 모의 송금은 금액과 받는 사람을 확인하는 기능이에요. 실제 송금은 은행이나 송금 앱에서 진행해 주세요.
 
 </details>
 
-<details>
-<summary><strong>로컬에서 실행하기</strong></summary>
+## 로컬에서 실행하기
 
-Node.js 24에서 아래 명령을 실행한 뒤 터미널에 표시된 주소를 열어 주세요.
+Node.js 24에서 아래 명령으로 시작하세요.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-키 없이 연습 모드와 수동 정산을 사용할 수 있어요. 로컬 서버는 기본적으로 사건을 메모리에 보관하므로 서버를 다시 시작하면 기록이 사라져요.
+터미널에 표시된 주소를 열면 홈 화면이 나와요. 회식 정산 예시부터 보려면 주소 끝에 `#live/practice`를 붙이세요. 연습 모드와 수동 정산은 API 키 없이 사용할 수 있어요.
+
+로컬 서버는 기본적으로 사건을 메모리에 보관하므로 서버를 다시 시작하면 기록이 사라져요.
+
+<details>
+<summary><strong>서버 설정과 테스트</strong></summary>
 
 AI 중재와 영수증 인식에는 서버 환경 변수 `CODYSSEY_API_KEY`가 필요해요. 비공개 Vercel Blob을 연결하려면 `BLOB_READ_WRITE_TOKEN`을 설정하세요. 두 값 모두 서버에서만 사용하세요.
 

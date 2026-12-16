@@ -50,8 +50,8 @@ nav a[aria-current]{color:var(--ink);font-weight:780}
 .actions{gap:13px}
 .openMobile{font-size:14px;color:#47505b;min-height:40px;font-weight:600;padding:0 12px;border-radius:13px;gap:7px}
 .mobileCode{text-align:center;padding:6px 0 2px}
-.mobileCode img{display:block;width:min(100%,246px);height:auto;margin:16px auto;image-rendering:pixelated;border:1px solid var(--line);border-radius:18px}
-.mobileCode a{font-size:16px;font-weight:680;color:var(--accent)}
+.mobileCode .shareCode{display:block;width:min(100%,246px);height:auto;margin:16px auto;border:1px solid var(--line);border-radius:18px}
+.mobileCode a{font-size:16px;font-weight:680;color:var(--accent);overflow-wrap:anywhere}
 .mobileCode .note{margin:18px auto 0;padding:13px;max-width:320px;background:var(--soft);border-radius:14px}
 .icon,.avatar{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;flex-shrink:0}
 .avatar{background:var(--mint);overflow:hidden}
