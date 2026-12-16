@@ -1,0 +1,293 @@
+/* Full-height hearing. Only the transcript scrolls; small screens keep the same turn order. */
+body:has(.courtShell){overflow:hidden}
+.liveRoot:has(.courtShell)>header{display:none}
+.liveRoot .liveMain:has(.courtShell){width:100%;max-width:none;padding:0}
+.courtShell{--edge:max(var(--side),clamp(18px,3vw,36px));position:fixed;inset:var(--vv-top,0px) 0 auto;
+  height:100vh;height:var(--vv-height,100dvh);z-index:2;display:grid;grid-template-columns:clamp(312px,34vw,560px) minmax(0,1fr);
+  background:white;color:var(--ink);letter-spacing:-.025em;overflow:hidden}
+.caseRail{min-width:0;min-height:0;background:#0b0c0d;color:#fff;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(23px,4vh,48px) clamp(24px,3.2vw,66px) clamp(32px,6vh,76px)}
+.caseRail .logo{color:white}
+.caseRail .logo circle,.caseRail .logo path:not([stroke]){fill:var(--mint)}
+.caseRail .spread button{font-size:14px;color:#fefefe;font-weight:600;height:42px}
+.caseRail .spread button:hover{color:var(--mint)}
+.bench{max-width:420px;width:100%;align-self:center}
+.caseType{font-size:15px;color:var(--mint);font-weight:720;letter-spacing:-.01em;line-height:1.4;margin:0 0 14px}
+.bench h2{font-size:clamp(29px,2.8vw,44px);letter-spacing:-.05em;line-height:1.28;font-weight:780;text-wrap:balance}
+.bench .art{width:105%;height:auto;max-height:39vh;object-fit:contain;margin:clamp(16px,4.5vh,58px) auto 0 -2.5%;animation:greet .5s ease-out}
+.trialSteps{display:flex;margin:0;padding:0;list-style:none;gap:6px}
+.trialSteps li{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:610;min-width:0;flex:1;color:#a9aaad;border-top:3px solid #38393c;padding-top:14px}
+.trialSteps li span{font-size:.87em;font-weight:600;letter-spacing:0}
+.trialSteps li[aria-current]{border-color:var(--mint);color:var(--mint);font-weight:750}
+.trialSteps li:has(svg){color:white;border-color:var(--mint)}
+.trialSteps li svg{color:var(--mint)}
+.mobileStage{display:none}
+.courtRoom{display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(100%,820px);min-height:0;min-width:0;height:100%;margin-inline:auto}
+.courtBar,.backRoom,.courtTools,.roomLine,.whoLine,.roomFace,.attachIcon,.judgeActions,.answerPrompts,.roomMenu a,
+.chatDock,.speakerPicker,.orderHeading,.orderOptions,.orderVotes button>span:last-child{display:flex;align-items:center}
+.courtBar{justify-content:center;position:relative;min-height:77px;padding:calc(13px + env(safe-area-inset-top,0px)) var(--edge) 13px;
+  border-bottom:1px solid var(--line)}
+.backRoom,.courtTools{position:absolute}
+.backRoom{left:calc(var(--edge) - 10px)}
+.courtTools{right:calc(var(--edge) - 10px);gap:1px}
+.backRoom,.courtTools button{height:42px;width:42px;justify-content:center;border-radius:13px}
+.backRoom img{filter:brightness(0)}
+.backRoom:hover,.courtTools button:hover,.chatDock .smallTool:hover{background:var(--soft)}
+.roomName{text-align:center;max-width:calc(100% - 142px)}
+.roomName h1{font-size:20px;line-height:1.3;letter-spacing:-.045em;font-weight:780}
+.roomName small{display:block;margin-top:2px;font-size:13px;line-height:1.35;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.courtScroll{position:relative;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;overflow-anchor:none;scrollbar-width:thin;scrollbar-color:#d4d5d6 transparent}
+.courtStream{padding:24px var(--edge) 18px;display:flex;flex-direction:column;gap:17px}
+.roomLine{align-items:flex-start;gap:10px}
+.roomLine.self{justify-content:flex-end}
+.roomFace,.attachIcon{flex:none;justify-content:center;width:37px;height:37px;border-radius:50%;background:#e8e9eb;color:#393b40;font-size:15px;font-weight:750}
+.roomSpeech{min-width:0;max-width:min(83%,483px)}
+.whoLine{font-size:14px;line-height:1.26;margin:0 2px 5px;color:#323337;font-weight:680;gap:7px}
+.self .whoLine{justify-content:flex-end}
+.whoLine span{font-size:12px;font-weight:600;color:#5f6066}
+.roomSpeech>button,.judgeText{display:block;width:fit-content;max-width:100%;color:var(--ink);background:#f1f2f3;text-align:left;
+  border-radius:5px 19px 19px 19px;padding:12px 16px;line-height:1.48;font-size:16.5px;font-weight:510;white-space:pre-wrap;
+  word-break:keep-all;overflow-wrap:anywhere}
+.self .roomSpeech>button{color:white;background:#101112;border-radius:19px 5px 19px 19px;margin-left:auto}
+.judgeLine .roomFace{background:var(--mint);overflow:hidden}
+.judgeLine .art{width:35px;height:auto;margin-top:3px}
+.judgeLine .whoLine{color:#0a0b0c;font-weight:760}
+.hearingCue{border-left:1px solid #ccced1;padding-left:8px;color:var(--accent);font-size:13px}
+.judgeText{background:var(--mint);font-weight:640;color:#001f17}
+.judgeLine{animation:arrive .19s ease-out both}
+@keyframes arrive{from{transform:translateY(6px);opacity:.25}}
+.judgeText .listening{margin:0 0 0 4px;gap:4px}
+.judgeText .listening i{width:5px;height:5px;background:var(--ink)}
+.caseAttachment{align-self:center;max-width:min(100%,435px);background:white;border-radius:17px;padding:13px 16px;
+  border:1px solid #dfe0e3;text-align:left;gap:12px;justify-content:flex-start}
+.attachIcon{color:var(--ink);background:#f2f3f4;border-radius:10px}
+.caseAttachment b{font-size:15px;font-weight:725}
+.caseAttachment small{display:block;font-size:13px;margin-top:1px;line-height:1.45}
+.caseAttachment .fact{display:block;color:#53565b;font-weight:500;font-size:14px;line-height:1.4;white-space:pre-wrap}
+.caseAttachment small+.fact{margin-top:5px}
+.caseAttachment>svg{color:#62666c;margin-left:auto}
+.roomSpeech>button:disabled,.caseAttachment:disabled{opacity:1}
+.caseAttachment:hover:not(:disabled),.roomSpeech>button:hover:not(:disabled){box-shadow:0 0 0 1.5px var(--mint)}
+.judgeActions,.answerPrompts{flex-wrap:wrap;gap:8px;padding-left:47px}
+.judgeActions button,.answerPrompts button,.courtError button,.newCourt{min-height:44px;padding:10px 16px;background:white;
+  border:1px solid #d6d8db;border-radius:22px;color:var(--ink);font-size:15px;font-weight:650;line-height:1.36}
+.judgeActions .startHearing,.newCourt{min-height:48px;background:var(--ink);color:white;border-color:var(--ink);
+  font-weight:690;gap:10px;border-radius:15px;font-size:16px;padding:11px 19px}
+.startHearing svg:first-child,.newCourt svg{color:var(--mint)}
+.startHearing svg:last-child{margin-left:9px}
+.answerPrompts{justify-content:flex-end}
+.answerPrompts button{text-align:left}
+.answerPrompts button:hover,.judgeActions button:hover,.newCourt:hover{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.startHearing:hover svg:first-child,.newCourt:hover svg{color:var(--ink)}
+.courtError{font-size:15px;line-height:1.48;font-weight:580;text-align:center;color:#9a341b}
+.courtError button{margin:8px 4px 0}
+.courtComposer{padding:12px var(--edge) calc(15px + var(--safe-bottom));background:#fff;text-align:center}
+.chatDock{align-items:flex-end;gap:2px;padding:5px 6px 5px 12px;border-radius:26px;background:#f4f4f5;border:1px solid #e9e9eb}
+.chatDock:focus-within{background:white;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.speakerPicker{position:relative;min-width:0;max-width:23%;height:42px;padding:0 4px;color:var(--ink);font-size:15px;font-weight:750;gap:3px}
+.speakerPicker span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.speakerPicker select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.speakerPicker:focus-within{outline:2px solid var(--accent);border-radius:10px}
+.chatDock button{width:40px;height:42px;flex:none;color:#4c4e52;border-radius:50%}
+.chatDock textarea{min-width:0;flex:1;border:0;outline:none;padding:10px 4px;font-size:16px;line-height:22px;height:42px;resize:none;background:transparent;letter-spacing:-.03em}
+.chatDock textarea::placeholder{color:#676a6e}
+.chatDock .submitTurn{width:40px;height:40px;background:var(--mint);color:var(--ink);margin:1px 0}
+.chatDock .submitTurn:disabled{opacity:1;background:#e0e1e3;color:#76787e}
+.chatDisclosure{font-size:12.5px;line-height:1.4;font-weight:490;color:#5c5f65;margin-top:8px;text-align:center}
+.roomMenu{display:grid;margin-top:13px;gap:4px}
+.roomMenu button,.roomMenu a{justify-content:flex-start;border-radius:13px;padding:11px 16px;min-height:46px;gap:11px;font-size:16px;font-weight:600;text-align:left}
+.roomMenu button:first-child{background:var(--mint);font-weight:720}
+.roomMenu button:hover,.roomMenu a:hover{background:var(--soft)}
+.roomMenu b{font-size:14px;color:var(--muted);padding:15px 16px 6px;border-top:1px solid var(--line);margin-top:7px}
+.roomMenu b~button,.roomMenu b~a{justify-content:space-between}
+/* A single ruling, with one named consent control per participant. */
+.rulingSheet{background:white;border-radius:22px;max-width:640px;margin:0 auto;padding:22px 26px;box-shadow:0 3px 14px #00000006;border:1px solid #dedfe1;color:var(--ink)}
+.inCourt{max-width:100%;padding-bottom:10px}
+.inCourt .rulingSheet{max-width:none;border-color:#dddee1}
+.orderHeading{justify-content:space-between;margin-bottom:9px;color:#404348;font-size:14px}
+.orderHeading .inline{font-size:14px;color:var(--ink);flex-wrap:wrap}
+.orderHeading .inline img{border-radius:50%;background:var(--mint);object-fit:contain}
+.orderHeading .inline span{color:#5a5d62;font-size:13px;font-weight:560}
+.orderHeading .readAloud{flex:none}
+.rulingSheet{text-align:left}
+.rulingSheet .orderHeading b{font-weight:740}
+.orderHeading .inline b+span{padding-left:8px;border-left:1px solid #cfd0d3}
+.orderHeading .readAloud{font-size:14px;background:var(--soft);height:36px;box-shadow:none}
+.rulingSheet h2{font-size:clamp(21px,3.5vw,26px);line-height:1.29;letter-spacing:-.045em;font-weight:780;text-wrap:balance}
+.finding{font-size:16px;line-height:1.52;color:#424448;margin:9px 0 0}
+.orderRule{padding:2px 0 2px 12px;border-left:4px solid var(--mint);margin:14px 0 7px;line-height:1.46;display:flex;gap:12px;align-items:baseline;font-size:16px;font-weight:640}
+.orderRule b{flex:none;font-size:14px;color:var(--accent)}
+.evidence{padding-bottom:8px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.evidence summary{min-height:36px;font-size:14px;color:#585c62;font-weight:600;gap:6px}
+.evidence[open] summary svg{transform:rotate(180deg)}
+.evidence .spread{font-size:14px;margin:8px 0;gap:10px}
+.evidence .spread>:last-child{text-align:right}
+.evidence p,.voteHint{font-size:14px;line-height:1.45;margin:4px 0 9px;color:#57595f}
+.voteTitle h3{font-size:19px;font-weight:750;letter-spacing:-.04em}
+.voteTitle strong{font-size:14px;color:var(--accent);flex:none}
+.voteHint{margin:4px 0 11px}
+.orderVotes{display:grid;gap:7px}
+.orderVotes button{font-size:16px;background:white;justify-content:flex-start;min-height:52px;border-radius:14px;padding:10px 15px;border:1px solid #dbdde1;gap:11px;text-align:left}
+.orderVotes button[aria-pressed=true]{background:#f6f7f7;border-color:var(--ink)}
+.orderVotes button>span:last-child{margin-left:auto;justify-content:flex-end;flex-wrap:wrap;gap:3px 10px;font-variant-numeric:tabular-nums}
+.orderVotes .mark{flex:none}
+.orderVotes del{font-weight:490;font-size:14px;color:#6a6b71;white-space:nowrap}
+.orderVotes strong{font-size:18px;font-weight:750;white-space:nowrap}
+.orderOptions{gap:15px;margin:9px 0 -7px;justify-content:space-between}
+.orderOptions button{font-size:15px;font-weight:630;min-height:43px;padding:0 3px}
+.orderOptions button:last-child{color:#636469}
+.orderOptions button:hover,.nextExample:hover,.copyPromise:hover{color:var(--accent)}
+.rulingSheet textarea{margin-top:12px}
+.inCourt .liveGrid{display:flex;flex-direction:column;gap:14px}
+.inCourt .livePaper{width:100%;--pad:clamp(17px,3vw,24px);border-radius:22px;border:1px solid var(--line);box-shadow:none}
+.inCourt .liveHeading{margin:5px 0 14px}
+.inCourt .liveHeading h1,.inCourt .liveDone h1{font-size:clamp(22px,3vw,27px);line-height:1.3;margin-top:6px}
+.inCourt .liveDone{margin:0 auto}
+.inCourt .stampArt{margin:0 auto 10px}
+.inCourt .stampArt>.art{width:128px;height:100px}
+.inCourt .livePaper .promiseQuote{font-size:17px;color:var(--ink);margin:13px 0;padding:14px 16px;border-radius:14px}
+.inCourt .liveDone .donePay{margin:18px 0 8px}
+.inCourt .livePaper .btn{font-size:16px;min-height:50px}
+.liveDone .donePay b{font-size:20px}
+.liveDone .liveKicker,.liveDone .dealAlternatives button:first-child{color:var(--ink)}
+.liveDone .nextExample,.liveDone .copyPromise{display:flex;width:100%;font-weight:630;font-size:15px;margin:6px auto 0;color:var(--ink);min-height:43px}
+.liveDone .nextExample{background:var(--soft);border-radius:13px}
+.payDemo>.payEntry:not(.payComplete){background:var(--ink);color:white}
+.payDemo>.payEntry:not(.payComplete) svg:first-child{color:var(--mint)}
+.payDemo>.payEntry:not(.payComplete):hover{background:#28292b}
+.payDemo>.payEntry.payComplete{background:var(--mint);color:var(--ink)}
+@media(max-width:879px),(max-height:460px){
+  .courtShell{display:block;--edge:max(clamp(16px,4.4vw,28px),var(--side))}
+  .caseRail{display:none}
+  .courtRoom{max-width:720px;grid-template-rows:auto auto minmax(0,1fr) auto}
+  .mobileStage{display:flex;align-items:center;justify-content:space-between;min-height:40px;margin-inline:var(--edge);border-bottom:1px solid var(--line)}
+  .mobileStage>span{font-size:13px;font-weight:650;color:#54565c}
+  .mobileStage .trialSteps{gap:18px}
+  .mobileStage .trialSteps li{flex:none;gap:4px;padding:0;height:40px;border:none;color:#686a70;font-size:13px;font-weight:560;position:relative}
+  .mobileStage .trialSteps li[aria-current]{font-weight:780;color:var(--ink)}
+  .mobileStage .trialSteps li[aria-current]::after{content:'';height:3px;position:absolute;bottom:-1px;left:0;right:0;background:var(--mint)}
+  .mobileStage .trialSteps svg{color:var(--accent)}
+  .courtBar{min-height:0;padding-block:calc(11px + env(safe-area-inset-top,0px)) 10px;border:none}
+  .courtStream{gap:14px;padding-block:17px}
+  .courtComposer{padding-top:8px}
+}
+@media(max-width:540px){
+  .courtBar .roomName{max-width:calc(100% - 130px)}
+  .roomName h1{font-size:18px}
+  .courtTools button{width:38px}
+  .courtStream{gap:13px;padding-block:16px}
+  .roomLine{gap:8px}
+  .roomFace{width:34px;height:34px}
+  .roomSpeech>button,.judgeText{font-size:15.5px;line-height:1.44;padding:10px 14px}
+  .whoLine{font-size:13px;margin-bottom:4px}
+  .caseAttachment{padding:10px 12px;gap:9px}
+  .caseAttachment .fact{font-size:13px}
+  .judgeActions{padding-left:42px}
+  .judgeActions .startHearing{min-height:45px}
+  .answerPrompts{padding-left:12px;gap:7px}
+  .answerPrompts button{font-size:14px;padding-inline:12px}
+  .courtComposer{padding:7px 12px calc(10px + var(--safe-bottom))}
+  .chatDock{gap:0;padding:4px 5px 4px 7px}
+  .chatDock .smallTool{width:35px}
+  .chatDock textarea{padding-inline:1px}
+  .chatDock textarea::placeholder{font-size:14px}
+  .chatDisclosure{font-size:12px;margin-top:6px}
+  .rulingSheet{padding:14px 16px 12px}
+  .rulingSheet h2{font-size:21px}
+  .orderHeading{margin-bottom:6px}
+  .orderRule{gap:10px;margin-top:11px}
+  .finding,.orderRule{font-size:15px}
+  .evidence{margin-bottom:11px;padding-bottom:5px}
+  .evidence p,.voteHint{font-size:13px}
+  .orderVotes button{padding:9px 12px;min-height:49px;gap:9px}
+  .orderVotes strong{font-size:17px}
+  .orderVotes del{font-size:13px}
+  .voteTitle h3{font-size:18px}
+  .orderOptions{margin-top:5px}
+}
+@media(max-height:770px){
+  .courtStream{gap:11px;padding-block:12px}
+  .courtComposer{padding-top:6px;padding-bottom:calc(7px + var(--safe-bottom))}
+  .courtBar{min-height:0;padding-block:calc(7px + env(safe-area-inset-top,0px)) 7px}
+  .caseAttachment{padding-block:9px}
+  .roomSpeech>button,.judgeText{padding-block:9px}
+  .inCourt .stampArt>.art{width:110px;height:82px}
+  .inCourt .rulingSheet{padding-block:12px}
+}
+@media(max-width:359px){
+  .courtShell{--edge:12px}
+  .roomName h1{font-size:16px}
+  .roomName small{font-size:12px}
+  .courtTools button{width:34px}
+  .mobileStage .trialSteps{gap:12px}
+  .courtComposer{padding-inline:8px}
+  .chatDock .smallTool{width:31px}
+  .speakerPicker{font-size:14px}
+  .chatDock textarea::placeholder{font-size:13px}
+  .roomSpeech>button,.judgeText{font-size:15px}
+  .rulingSheet{padding-inline:12px}
+  .orderHeading .inline{font-size:13px;gap:5px}
+  .orderHeading .inline span{font-size:12px}
+  .orderHeading .readAloud{padding-inline:8px;font-size:13px;gap:4px}
+  .orderVotes button{padding-inline:9px;gap:6px}
+  .orderVotes button>span:last-child{gap:2px 6px}
+}
+@media(max-height:530px){
+  .mobileStage{display:none}
+  .courtRoom{grid-template-rows:auto minmax(0,1fr) auto}
+  .courtBar{padding-block:4px}
+}
+.keyboardOpen .mobileStage{display:none}
+.keyboardOpen .courtRoom{grid-template-rows:auto minmax(0,1fr) auto}
+.keyboardOpen .courtComposer{padding-bottom:4px}
+.removeTurn,.copyPromise{font-size:15px;color:var(--accent);min-height:42px;font-weight:650;margin:4px auto 0}
+.removeTurn{color:#975341;display:flex}
+.chatSettings>label{display:block;font-size:15px;font-weight:680;margin-top:18px}
+.chatSettings textarea{resize:vertical;min-height:82px;margin:8px 0 0;line-height:1.46}
+.chatSettings .liveMiniFields{margin-top:14px}
+.chatSettings .note,.chatSettings .error{font-size:14px}
+.liveDone .donePay{margin-bottom:12px}
+.liveDone .copyPromise{color:var(--ink);margin:8px auto 0}
+.liveDone .dealAlternatives{border-top:1px solid #eef1ef;margin-top:8px;padding-top:8px}
+.payDemo{--pay-yellow:#fee500;--pay-ink:#221d16;text-align:center;margin-top:16px}
+.payEntry,.payQuiet,.paySelect,.payRoute,.payDetails>div,.paySafety{display:flex;justify-content:center;align-items:center}
+.payEntry{width:100%;min-height:56px;border-radius:16px;background:var(--pay-yellow);color:var(--pay-ink);font-size:17px;font-weight:760;gap:8px;padding:12px}
+.payEntry:hover{background:#f6df00}
+.payEntry span{font-size:14px;font-weight:660}
+.payEntry.payComplete{background:#f1f7f5;color:var(--accent)}
+.payCaption{font-size:13px;font-weight:520;color:#656f75;line-height:1.45;margin:9px auto 0;text-align:center}
+.paySheet{padding:11px 3px 0;text-align:center}
+.payContent{animation:payAppear .24s ease-out}
+.paySeal{display:grid;place-items:center;width:76px;height:76px;margin:14px auto 19px;border-radius:50%;background:var(--pay-yellow);color:var(--pay-ink);font-weight:800;font-size:30px}
+.paySeal:not(.payFace){animation:payPop .42s ease-out both}
+.payFace{border-radius:29px;background:#ecf1f1;color:#43534d}
+.payHint{font-size:22px;font-weight:720;letter-spacing:-.045em;line-height:1.3}
+.payAmount{font-size:clamp(32px,6vw,46px);display:block;line-height:1.3;margin:6px auto;letter-spacing:-.052em;font-variant-numeric:tabular-nums;font-weight:790}
+.payRoute{color:#69717b;gap:9px;margin:0 auto 18px}
+.payDetails{background:#f6f7f9;border-radius:18px;margin:22px 0 16px;padding:12px 20px}
+.payDetails>div{justify-content:space-between;text-align:right;gap:15px;padding:8px 0;line-height:1.38}
+.payDetails span{color:#63717a;flex-shrink:0}
+.payDetails b{font-weight:650}
+.paySafety{font-size:14px;font-weight:600;line-height:1.47;gap:5px;color:#675a19;margin:0 0 14px}
+.payQuiet{width:fit-content;color:#656f75;font-size:15px;font-weight:620;min-height:44px;margin:6px auto 0}
+.paySelect{gap:10px;text-align:left;justify-content:space-between;border-bottom:1px solid var(--line);font-size:17px;min-height:65px;width:100%;padding:9px 4px}
+.paySelect span{flex:1}
+.paySelect b{flex-shrink:0}
+.paySelect small{display:block;color:var(--accent);font-weight:700}
+.paySelect>svg{color:#798481}
+@keyframes payAppear{from{opacity:.5;transform:translateY(8px)}}
+@keyframes payPop{0%{transform:scale(.65)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+@media(max-width:740px){
+  .paySafety,.payCaption{font-size:13px}
+  .payEntry{font-size:16px;min-height:52px}
+  .payDetails{padding:9px 15px;font-size:15px}
+  .paySheet{padding:6px 0 0}
+  .payHint{font-size:20px}
+  .paySeal{width:65px;height:65px;margin:9px auto 15px}
+  .paySelect{font-size:16px}
+}
+@media(max-width:375px){.payEntry{gap:5px;font-size:15px}.paySelect{font-size:15px;gap:6px}}
+
+.practiceBar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);padding-top:9px;border-top:1px solid var(--line)}
+.practiceBar button{min-height:44px;font-weight:700;background:var(--ink);color:white;border-radius:13px;padding:10px 16px}
+.answerPrompts button b{flex:none;color:var(--accent)}
